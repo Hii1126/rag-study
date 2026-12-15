@@ -1,16 +1,18 @@
 from openai import OpenAI
 import os
+from dotenv import load_dotenv
+load_dotenv()
 
 # 初始化 OpenAI 客户端
 client = OpenAI(
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com",
+    api_key=os.getenv("ZHIPU_API_KEY"),
+    base_url="https://open.bigmodel.cn/api/paas/v4",
 )
 
 # 定义一个函数，用于发送消息并获取模型的响应
 def send_messages(messages, tools=None):
     response = client.chat.completions.create(
-        model="deepseek-chat",
+        model="glm-4-flash",
         messages=messages,
         tools=tools,
         tool_choice="auto",  # 让模型自主决定是否调用工具
@@ -29,7 +31,7 @@ tools = [
                 "properties": {
                     "location": {
                         "type": "string",
-                        "description": "城市和省份，例如：杭州市, 浙江省",
+                        "description": "城市和省份，例如：苏州市, 江苏省",
                     }
                 },
                 "required": ["location"]
@@ -39,7 +41,7 @@ tools = [
 ]
 
 # 1. 用户提问，模型决策调用工具
-messages = [{"role": "user", "content": "杭州今天天气怎么样？"}]
+messages = [{"role": "user", "content": "苏州今天天气怎么样？"}]
 print(f"User> {messages[0]['content']}\n")
 message = send_messages(messages, tools=tools)
 

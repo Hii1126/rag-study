@@ -107,7 +107,7 @@ After entering the IDE, first select the terminal below.
 2.  Enter `i` to enter edit mode, add the following line at the end of the file, replacing `[Your Deepseek API Key]` with your own key:
 
     ```bash
-    export DEEPSEEK_API_KEY=[Your Deepseek API Key]
+    export AIHUBMIX_API_KEY=[Your Deepseek API Key]
     ```
 
 3.  Save and exit. In vim, press Esc to enter command mode, then type `:wq` and press Enter to save the file and exit.
@@ -221,7 +221,7 @@ After entering the IDE, first select the terminal on the right.
 2.  Enter `i` to enter edit mode, add the following line at the end of the file, replacing `[Your Deepseek API Key]` with your own key:
 
     ```bash
-    export DEEPSEEK_API_KEY=[Your Deepseek API Key]
+    export AIHUBMIX_API_KEY=[Your Deepseek API Key]
     ```
 
 3.  Save and exit. In vim, press Esc to enter command mode, then type `:wq` and press Enter to save the file and exit.
@@ -279,7 +279,7 @@ After entering the IDE, first select the terminal on the right.
     ![Advanced System Settings](../images/1_2_13.webp)
 
 4.  In the "Environment Variables" dialog box, click "New" (under the "User variables" section), then enter the following information:
-    - Variable name: DEEPSEEK_API_KEY
+    - Variable name: AIHUBMIX_API_KEY
     - Variable value: [Your Deepseek API Key]
 
     ![Advanced System Settings](../images/1_2_14.webp)

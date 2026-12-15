@@ -52,15 +52,15 @@ llm = ChatOpenAI(
     model="glm-4.7-flash-free",
     temperature=0.7,
     max_tokens=4096,
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    base_url="https://aihubmix.com/v1"
+    api_key=os.getenv("ZHIPU_API_KEY"),
+    base_url="https://open.bigmodel.cn/api/paas/v4"
 )
 
 # llm = ChatOpenAI(
 #     model="deepseek-chat",
 #     temperature=0.7,
 #     max_tokens=4096,
-#     api_key=os.getenv("DEEPSEEK_API_KEY"),
+#     api_key=os.getenv("ZHIPU_API_KEY"),
 #     base_url="https://api.deepseek.com"
 # )
 

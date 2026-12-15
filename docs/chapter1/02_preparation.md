@@ -139,7 +139,7 @@ GitHub Codespaces 是 GitHub 提供的一项服务，允许开发者在云端创
 2.  输入 `i` 进入编辑模式，在文件末尾添加以下行，将 `[你的大模型 API 密钥]` 替换为你自己的密钥：
 
     ```bash
-    export DEEPSEEK_API_KEY=[你的大模型 API 密钥]
+    export AIHUBMIX_API_KEY=[你的大模型 API 密钥]
     ```
 
     如果选择的是 `AIHubmix` 平台，为了增加辨识度也可以使用：
@@ -263,7 +263,7 @@ Cloud Studio 是腾讯云推出的一款基于浏览器的集成开发环境（I
 2.  输入 `i` 进入编辑模式，在文件末尾添加以下行，将 `[你的大模型 API 密钥]` 替换为你自己的密钥：
 
     ```bash
-    export DEEPSEEK_API_KEY=[你的大模型 API 密钥]
+    export AIHUBMIX_API_KEY=[你的大模型 API 密钥]
     ```
 
     如果选择的是 `AIHubmix` 平台，为了增加辨识度也可以使用：
@@ -329,7 +329,7 @@ Cloud Studio 是腾讯云推出的一款基于浏览器的集成开发环境（I
     ![高级系统设置](./images/1_2_13.webp)
 
 4.  在 “环境变量” 对话框中，点击 “新建”（在 “用户变量” 部分下），然后输入以下信息：
-    - 变量名：DEEPSEEK_API_KEY
+    - 变量名：AIHUBMIX_API_KEY
     - 变量值：[你的 Deepseek API 密钥]
 
     ![高级系统设置](./images/1_2_14.webp)
@@ -347,54 +347,51 @@ Cloud Studio 是腾讯云推出的一款基于浏览器的集成开发环境（I
 2.  **运行安装向导**
 
     下载完成后，双击 `.exe` 文件启动安装。按照向导提示操作：
+    - **Welcome**: 点击 `Next`。
 
-    *   **Welcome**: 点击 `Next`。
+      ![Welcome](./images/1_2_16.webp)
 
-        ![Welcome](./images/1_2_16.webp)
+    - **License Agreement**: 点击 `I Agree`。
 
-    *   **License Agreement**: 点击 `I Agree`。
+      ![License Agreement](./images/1_2_17.webp)
 
-        ![License Agreement](./images/1_2_17.webp)
+    - **Installation Type**: 选择 `Just Me`，点击 `Next`。
 
-    *   **Installation Type**: 选择 `Just Me`，点击 `Next`。
+      ![Installation Type](./images/1_2_18.webp)
 
-        ![Installation Type](./images/1_2_18.webp)
+    - **Choose Install Location**: 建议保持默认路径，或选择一个不含中文和空格的路径。点击 `Next`。
 
-    *   **Choose Install Location**: 建议保持默认路径，或选择一个不含中文和空格的路径。点击 `Next`。
+      ![Install Location](./images/1_2_19.webp)
 
-        ![Install Location](./images/1_2_19.webp)
+    - **Advanced Installation Options**: **请不要勾选** “Add Miniconda3 to my PATH environment variable”。我们将稍后手动配置环境变量。点击 `Install`。
 
-    *   **Advanced Installation Options**: **请不要勾选** “Add Miniconda3 to my PATH environment variable”。我们将稍后手动配置环境变量。点击 `Install`。
+      ![Advanced Options](./images/1_2_20.webp)
 
-        ![Advanced Options](./images/1_2_20.webp)
-
-    *   **Installation Complete**: 安装完成后，点击 `Next`，然后取消勾选 “Learn more” 并点击 `Finish` 完成安装。
+    - **Installation Complete**: 安装完成后，点击 `Next`，然后取消勾选 “Learn more” 并点击 `Finish` 完成安装。
 
 3.  **手动配置环境变量**
 
     为了能在任意终端窗口使用 `conda` 命令，需要手动配置环境变量。
+    - 在Windows搜索栏中搜索“编辑系统环境变量”并打开。
 
-    *   在Windows搜索栏中搜索“编辑系统环境变量”并打开。
+      ![编辑系统环境变量](./images/1_2_21.webp)
 
-        ![编辑系统环境变量](./images/1_2_21.webp)
+    - 在“系统属性”窗口中，点击“环境变量”。
 
-    *   在“系统属性”窗口中，点击“环境变量”。
+      ![环境变量按钮](./images/1_2_22.webp)
 
-        ![环境变量按钮](./images/1_2_22.webp)
+    - 在“环境变量”窗口中，找到“系统变量”下的 `Path` 变量，选中并点击“编辑”。
 
-    *   在“环境变量”窗口中，找到“系统变量”下的 `Path` 变量，选中并点击“编辑”。
+      ![编辑Path变量](./images/1_2_23.webp)
 
-        ![编辑Path变量](./images/1_2_23.webp)
-
-    *   在“编辑环境变量”窗口中，新建三个路径，将它们指向你 Miniconda 的安装目录下的相应文件夹。如果你的安装路径是 `D:\Miniconda3`，则需要添加：
-        ```
-        D:\Miniconda3
-        D:\Miniconda3\Scripts
-        D:\Miniconda3\Library\bin
-        ```
-        ![添加路径](./images/1_2_24.webp)
-        
-    *   完成后，一路点击“确定”保存更改。
+    - 在“编辑环境变量”窗口中，新建三个路径，将它们指向你 Miniconda 的安装目录下的相应文件夹。如果你的安装路径是 `D:\Miniconda3`，则需要添加：
+      ```
+      D:\Miniconda3
+      D:\Miniconda3\Scripts
+      D:\Miniconda3\Library\bin
+      ```
+      ![添加路径](./images/1_2_24.webp)
+    - 完成后，一路点击“确定”保存更改。
 
 ### 4.3 配置 Conda 镜像源
 
@@ -414,13 +411,14 @@ conda config --set show_channel_urls yes
 
 如果你尚未安装 Git，请按照以下步骤安装。
 
-* **Windows 系统**：访问[Git 官方网站](https://git-scm.com/download/win)，下载并运行安装程序，按照默认设置完成安装。
-* **macOS 系统**：打开终端，输入以下命令安装 Git：
+- **Windows 系统**：访问[Git 官方网站](https://git-scm.com/download/win)，下载并运行安装程序，按照默认设置完成安装。
+- **macOS 系统**：打开终端，输入以下命令安装 Git：
 
   ```bash
   brew install git
   ```
-* **Linux 系统（以 Ubuntu 为例）**：打开终端，输入以下命令安装 Git：
+
+- **Linux 系统（以 Ubuntu 为例）**：打开终端，输入以下命令安装 Git：
 
   ```bash
   sudo apt-get update
@@ -478,10 +476,10 @@ git --version
    conda activate all-in-rag
    ```
 
-3.  **依赖安装**
-    如果严格安装上述流程当前应该在项目根目录，进入code目录安装依赖库
+3. **依赖安装**
+   如果严格安装上述流程当前应该在项目根目录，进入code目录安装依赖库
 
-    ```bash
-    cd code
-    pip install -r requirements.txt
-    ```
+   ```bash
+   cd code
+   pip install -r requirements.txt
+   ```

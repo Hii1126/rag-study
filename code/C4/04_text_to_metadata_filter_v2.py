@@ -1,7 +1,8 @@
 import os
-from langchain_deepseek import ChatDeepSeek 
+from dotenv import load_dotenv
+load_dotenv()
 from langchain_community.document_loaders import BiliBiliLoader
-from langchain.chains.query_constructor.base import AttributeInfo
+from langchain_classic.chains.query_constructor.base import AttributeInfo
 from openai import OpenAI
 from langchain_community.vectorstores import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -73,8 +74,8 @@ metadata_field_info = [
 
 # 4. 初始化LLM客户端
 client = OpenAI(
-    base_url="https://api.deepseek.com",
-    api_key=os.getenv("DEEPSEEK_API_KEY")
+    base_url="https://open.bigmodel.cn/api/paas/v4",
+    api_key=os.getenv("ZHIPU_API_KEY")
 )
 
 # 5. 获取所有文档用于排序
@@ -106,7 +107,7 @@ for query in queries:
 JSON指令:"""
     
     response = client.chat.completions.create(
-        model="deepseek-chat",
+        model="glm-4-flash",
         messages=[
             {"role": "user", "content": prompt}
         ],

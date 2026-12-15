@@ -10,14 +10,14 @@ load_dotenv()
 # 使用 AIHubmix
 Settings.llm = OpenAILike(
     model="glm-4.7-flash-free",
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    api_base="https://aihubmix.com/v1",
+    api_key=os.getenv("ZHIPU_API_KEY"),
+    api_base="https://open.bigmodel.cn/api/paas/v4",
     is_chat_model=True
 )
 
 # Settings.llm = OpenAI(
 #     model="deepseek-chat",
-#     api_key=os.getenv("DEEPSEEK_API_KEY"),
+#     api_key=os.getenv("ZHIPU_API_KEY"),
 #     api_base="https://api.deepseek.com"
 # )
 Settings.embed_model = HuggingFaceEmbedding("BAAI/bge-small-zh-v1.5")

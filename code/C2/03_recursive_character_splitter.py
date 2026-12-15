@@ -1,4 +1,4 @@
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import TextLoader
 
 loader = TextLoader("../../data/C2/txt/蜂医.txt", encoding="utf-8")
@@ -10,6 +10,12 @@ text_splitter = RecursiveCharacterTextSplitter(
     chunk_size=200,
     chunk_overlap=10
 )
+# # 针对代码文档的优化分隔符
+# splitter = RecursiveCharacterTextSplitter.from_language(
+#     language=Language.PYTHON,  # 支持Python、Java、C++等
+#     chunk_size=500,
+#     chunk_overlap=50
+# )
 
 chunks = text_splitter.split_documents(docs)
 

@@ -1,15 +1,17 @@
 import os
+from dotenv import load_dotenv
+load_dotenv()
 from langchain_community.vectorstores import FAISS
-from langchain.retrievers import ContextualCompressionRetriever
-from langchain.retrievers.document_compressors import LLMChainExtractor
+from langchain_classic.retrievers import ContextualCompressionRetriever
+from langchain_classic.retrievers.document_compressors import LLMChainExtractor
 from langchain_community.embeddings import HuggingFaceBgeEmbeddings
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import TextLoader
-from langchain_deepseek import ChatDeepSeek
+from langchain_openai import ChatOpenAI
 
 # 导入ColBERT重排器需要的模块
-from langchain.retrievers.document_compressors.base import BaseDocumentCompressor
-from langchain.retrievers.document_compressors import DocumentCompressorPipeline
+from langchain_classic.retrievers.document_compressors.base import BaseDocumentCompressor
+from langchain_classic.retrievers.document_compressors import DocumentCompressorPipeline
 from langchain_core.documents import Document
 from typing import Sequence
 import torch
@@ -134,10 +136,11 @@ hf_bge_embeddings = HuggingFaceBgeEmbeddings(
     model_name="BAAI/bge-large-zh-v1.5"
 )
 
-llm = ChatDeepSeek(
-    model="deepseek-chat", 
+llm = ChatOpenAI(
+    model="glm-4-flash", 
     temperature=0.1, 
-    api_key=os.getenv("DEEPSEEK_API_KEY")
+    api_key=os.getenv("ZHIPU_API_KEY"),
+    base_url="https://open.bigmodel.cn/api/paas/v4"
 )
 
 # 1. 加载和处理文档
@@ -182,12 +185,12 @@ print(f"查询: {query}\n")
 
 # 7.1 基础检索结果
 print(f"--- (1) 基础检索结果 (Top 20) ---")
-base_results = base_retriever.get_relevant_documents(query)
+base_results = base_retriever.invoke(query)
 for i, doc in enumerate(base_results):
     print(f"  [{i+1}] {doc.page_content[:100]}...\n")
 
 # 7.2 使用管道压缩器的最终结果
 print(f"\n--- (2) 管道压缩后结果 (ColBERT重排 + LLM压缩) ---")
-final_results = final_retriever.get_relevant_documents(query)
+final_results = final_retriever.invoke(query)
 for i, doc in enumerate(final_results):
     print(f"  [{i+1}] {doc.page_content}\n")

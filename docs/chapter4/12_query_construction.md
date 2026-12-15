@@ -16,13 +16,14 @@
 
 1.  **定义元数据结构**：首先，需要向LLM清晰地描述文档内容和每个元数据字段的含义及类型。
 2.  **查询解析**：当用户输入一个自然语言查询时，自查询检索器会调用LLM，将查询分解为两部分：
-    *   **查询字符串（Query String）**：用于进行语义搜索的部分。
-    *   **元数据过滤器（Metadata Filter）**：从查询中提取出的结构化过滤条件。
+    - **查询字符串（Query String）**：用于进行语义搜索的部分。
+    - **元数据过滤器（Metadata Filter）**：从查询中提取出的结构化过滤条件。
 3.  **执行查询**：检索器将解析出的查询字符串和元数据过滤器发送给向量数据库，执行一次同时包含语义搜索和元数据过滤的查询。
 
 例如，对于查询“关于2022年发布的机器学习的论文”，自查询检索器会将其解析为：
-*   **查询字符串**: "机器学习的论文"
-*   **元数据过滤器**: `year == 2022`
+
+- **查询字符串**: "机器学习的论文"
+- **元数据过滤器**: `year == 2022`
 
 ### 代码示例
 
@@ -30,7 +31,7 @@
 
 ```python
 import os
-from langchain_deepseek import ChatDeepSeek 
+from langchain_deepseek import ChatDeepSeek
 from langchain_community.document_loaders import BiliBiliLoader
 from langchain.chains.query_constructor.base import AttributeInfo
 from langchain.retrievers.self_query.base import SelfQueryRetriever
@@ -42,7 +43,7 @@ logging.basicConfig(level=logging.INFO)
 
 # 1. 初始化视频数据
 video_urls = [
-    "https://www.bilibili.com/video/BV1Bo4y1A7FU", 
+    "https://www.bilibili.com/video/BV1Bo4y1A7FU",
     "https://www.bilibili.com/video/BV1ug4y157xA",
     "https://www.bilibili.com/video/BV1yh411V7ge",
 ]
@@ -51,10 +52,10 @@ bili = []
 try:
     loader = BiliBiliLoader(video_urls=video_urls)
     docs = loader.load()
-    
+
     for doc in docs:
         original = doc.metadata
-        
+
         # 提取基本元数据字段
         metadata = {
             'title': original.get('title', '未知标题'),
@@ -63,10 +64,10 @@ try:
             'view_count': original.get('stat', {}).get('view', 0),
             'length': original.get('duration', 0),
         }
-        
+
         doc.metadata = metadata
         bili.append(doc)
-        
+
 except Exception as e:
     print(f"加载BiliBili视频失败: {str(e)}")
 
@@ -87,7 +88,7 @@ metadata_field_info = [
     AttributeInfo(
         name="title",
         description="视频标题（字符串）",
-        type="string", 
+        type="string",
     ),
     AttributeInfo(
         name="author",
@@ -108,9 +109,9 @@ metadata_field_info = [
 
 # 4. 创建自查询检索器
 llm = ChatDeepSeek(
-    model="deepseek-chat", 
-    temperature=0, 
-    api_key=os.getenv("DEEPSEEK_API_KEY")
+    model="deepseek-chat",
+    temperature=0,
+    api_key=os.getenv("AIHUBMIX_API_KEY")
     )
 
 retriever = SelfQueryRetriever.from_llm(
@@ -151,8 +152,8 @@ for query in queries:
 1.  **配置元数据字段 (`metadata_field_info`)** ：这是与LLM沟通的蓝图。通过 `AttributeInfo` 为每个元数据字段定义名称、类型和一份清晰的自然语言 `description`。LLM 将依赖这份描述来理解如何处理用户的查询，例如，它会根据“视频长度（整数）”的描述来解析关于“时长”的过滤和排序请求。因此，一份准确、无歧义的描述很重要。
 
 2.  **创建自查询检索器 (`SelfQueryRetriever.from_llm`)** ：`from_llm` 方法在底层执行了两个核心操作：
-    *   **加载查询构造器**：利用传入的 `llm`、`document_contents` 和 `metadata_field_info`，创建一个专门的“查询构造链”。这个链的核心职责是将用户的自然语言查询（如“时长大于600秒的视频”）转换为一个通用的、结构化的查询对象。
-    *   **获取内置翻译器**：接着，检查使用的向量数据库（这里是 `Chroma`），并为其匹配一个内置的“翻译器”。这个翻译器负责将上一步生成的通用查询对象，翻译成 `Chroma` 数据库能够原生理解和执行的过滤语法。
+    - **加载查询构造器**：利用传入的 `llm`、`document_contents` 和 `metadata_field_info`，创建一个专门的“查询构造链”。这个链的核心职责是将用户的自然语言查询（如“时长大于600秒的视频”）转换为一个通用的、结构化的查询对象。
+    - **获取内置翻译器**：接着，检查使用的向量数据库（这里是 `Chroma`），并为其匹配一个内置的“翻译器”。这个翻译器负责将上一步生成的通用查询对象，翻译成 `Chroma` 数据库能够原生理解和执行的过滤语法。
 
 3.  **执行查询 (`retriever.invoke`)** ：最后，用自然语言发起调用。检索器内部会依次执行“构造”和“翻译”两个步骤，最终向 `Chroma` 发起一个同时包含语义搜索和精确元数据过滤的复合查询，从而返回最相关的结果。
 
@@ -196,6 +197,7 @@ Cypher 是图数据库（如 Neo4j）中最常用的查询语言，其地位类�
 ### 2.2 “文本到Cypher”的原理
 
 与“文本到元数据过滤器”类似，“文本到Cypher”技术利用大语言模型（LLM）将用户的自然语言问题直接翻译成一句精准的 Cypher 查询语句。LangChain 提供了相应的工具链（如 `GraphCypherQAChain`），其工作流程通常是：
+
 1.  接收用户的自然语言问题。
 2.  LLM 根据预先提供的图谱模式（Schema），将问题转换为 Cypher 查询。
 3.  在图数据库上执行该查询，获取精确的结构化数据。
@@ -209,4 +211,4 @@ Cypher 是图数据库（如 Neo4j）中最常用的查询语言，其地位类�
 
 ## 参考文献
 
-[^1]: [*LangChain Blog: Query Construction*](https://blog.langchain.ac.cn/query-construction/)
+[^1]: [_LangChain Blog: Query Construction_](https://blog.langchain.ac.cn/query-construction/)

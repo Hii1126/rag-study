@@ -110,7 +110,7 @@ class SimpleSQLGenerator:
         self.llm = ChatDeepSeek(
             model="deepseek-chat",
             temperature=0,  # 确保结果的确定性
-            api_key=api_key or os.getenv("DEEPSEEK_API_KEY")
+            api_key=api_key or os.getenv("AIHUBMIX_API_KEY")
         )
 ```
 

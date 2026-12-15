@@ -1,8 +1,8 @@
 {
-  "kimi": {
-    "api_key": "sk-xxx",
-    "base_url": "https://api.moonshot.cn/v1",
-    "model": "kimi-k2-0711-preview",
+  "llm": {
+    "api_key": "",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "model": "glm-4-flash",
     "max_retries": 3,
     "timeout": 30
   },
@@ -36,4 +36,4 @@
     "4": "640000000",
     "5": "650000000"
   }
-} 
+}

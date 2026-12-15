@@ -194,7 +194,7 @@ The final step is to combine the retrieved context with user questions and use l
         model="deepseek-chat",
         temperature=0.7,
         max_tokens=2048,
-        api_key=os.getenv("DEEPSEEK_API_KEY")
+        api_key=os.getenv("AIHUBMIX_API_KEY")
     )
     ```
 - **Call LLM to generate answer and output**: Format the user question (`question`) and previously prepared context (`docs_content`) into the prompt template, then call ChatDeepSeek's `invoke` method to get the generated answer.
@@ -222,7 +222,7 @@ from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 
 load_dotenv()
 
-Settings.llm = DeepSeek(model="deepseek-chat", api_key=os.getenv("DEEPSEEK_API_KEY"))
+Settings.llm = DeepSeek(model="deepseek-chat", api_key=os.getenv("AIHUBMIX_API_KEY"))
 Settings.embed_model = HuggingFaceEmbedding("BAAI/bge-small-zh-v1.5")
 
 documents = SimpleDirectoryReader(input_files=["../../data/C1/markdown/easy-rl-chapter1.md"]).load_data()
